@@ -1,8 +1,8 @@
 Module module() {
   return module(
     name: "netty.buffer",
-    version: 3,
-    exports: ["buffer.ByteBuf"],
+    version: 4,
+    exports: ["buffer.ByteBuf", "buffer.ByteBufUtil", "JavaArrays"],
     dependencies: [dependency(repository: "norm", name: "java.base", version: 1)],
     binding: jarBinding(
       target: mavenJar(
@@ -11,7 +11,12 @@ Module module() {
         version: "4.2.17.Final",
         resolution: sha256("57ea0732a6fae35e11611f69e627b6dd60bdfa5a503520c91339d72d8605fec3")
       ),
-      api: [jarType(name: "io.netty.buffer.ByteBuf", alias: "buffer.ByteBuf", members: [])]
+      api: [
+        jarType(name: "io.netty.buffer.ByteBuf", alias: "buffer.ByteBuf", members: []),
+        jarType(name: "io.netty.buffer.ByteBufUtil", alias: "buffer.ByteBufUtil", members: [], overloads: [
+          jarOverload(name: "getBytes", parameterTypes: ["io.netty.buffer.ByteBuf"])
+        ])
+      ]
     )
   )
 }
